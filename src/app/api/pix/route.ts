@@ -1,24 +1,29 @@
 import { NextResponse } from 'next/server';
+
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const URL_TOKEN = 'https://172.24.176.1:9443/oauth2/token';
-    const URL_PIX = 'https://172.24.176.1:8243/pix/1.0.0/gerar-cobranca';
+    const URL_TOKEN = process.env.WSO2_TOKEN_URL!;
+    const URL_PIX = process.env.WSO2_PIX_URL!;
 
-    console.log(`Tentando conectar em: ${URL_TOKEN}`);
+    const basicAuth = Buffer
+      .from(`${process.env.WSO2_CONSUMER_KEY}:${process.env.WSO2_CONSUMER_SECRET}`)
+      .toString('base64');
 
     const tokenResponse = await fetch(URL_TOKEN, {
-    method: 'POST',
-    headers: {
-        'Authorization': 'Basic aWJ3ajRlemJraDl4TkZjS2oxWGJpYkU3VVF3YTp1TGZoS2JWX1BLZkNRM0VZdGFXYVA1QmNkNHdh',
+      method: 'POST',
+      headers: {
+        'Authorization': `Basic ${basicAuth}`,
         'Content-Type': 'application/x-www-form-urlencoded',
-    },
-    body: 'grant_type=password&username=admin&password=admin'
+      },
+      body: new URLSearchParams({
+        grant_type: process.env.WSO2_GRANT_TYPE!,
+        username: process.env.WSO2_USERNAME!,
+        password: process.env.WSO2_PASSWORD!,
+      }).toString(),
     });
-
-    console.log("tokenResponde=")
-    console.log(tokenResponse)
 
     const tokenData = await tokenResponse.json();
 
@@ -35,8 +40,6 @@ export async function POST(request: Request) {
       chave: body.chavePix,
       solicitacaoPagador: "Gerador QRCODE"
     };
-
-    console.log(payloadWSO2)
 
     const pixResponse = await fetch(URL_PIX, {
       method: 'POST',
@@ -57,8 +60,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ qrcode: pixData.pixCopiaECola });
 
-    } catch (error: any) {
+  } catch (error: any) {
     console.error('ERRO DETALHADO:', error.cause || error); 
     return NextResponse.json({ message: error.message, cause: error.cause }, { status: 500 });
-    }
+  }
 }

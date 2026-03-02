@@ -66,7 +66,7 @@ export default function HomePage() {
             value={valor}
             onChange={(e) => setValor(e.target.value)}
             onBlur={formatCurrency}
-            placeholder="0,00"
+            placeholder="R$ 0,00"
           />
 
           <div className="flex flex-col gap-2 w-full">
@@ -97,7 +97,7 @@ export default function HomePage() {
             disabled={loading}
             className="w-full bg-[#333333] hover:bg-[#222222] text-white font-normal py-3 rounded-md transition-colors disabled:bg-gray-400 mt-4"
           >
-            {loading ? 'Gerando...' : 'GERAR QR CODE'}
+            {loading ? 'Gerando...' : 'GERAR QRCODE'}
           </button>
         </form>
       </div>

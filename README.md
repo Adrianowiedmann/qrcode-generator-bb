@@ -1,36 +1,18 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Este repositório contém um projeto Next.js com intuito de interagir com o WSO2 API Manager para a geração de cobranças PIX.
+Esta aplicação lida com o fluxo de autenticação OAuth2 e o consumo de APIs.
 
-## Getting Started
+## Tecnologias Utilizadas
 
-First, run the development server:
+- Next.js 16+
+- Node.js 22+
+- Typescript
+- WSO2 API Manager 4.6.0
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Variáveis de Ambiente
+- *WSO2_TOKEN_URL* endpoint de geração de token (OAuth2) do WSO2 APIM
+- *WSO2_PIX_URL* endpoint exposto pelo Gateway do WSO2 APIM
+- *WSO2_CONSUMER_KEY*
+- *WSO2_CONSUMER_SECRET*
+- *WSO2_GRANT_TYPE*
+- *WSO2_USERNAME*
+- *WSO2_PASSWORD*
